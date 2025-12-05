@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <title>PDF Presenter</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div id="title-bar"></div>
+  <div id="traffic-light-zone"></div>
+  <div id="sidebar-trigger"></div>
+  <div id="sidebar">
+    <div id="thumbnail-container"></div>
+  </div>
+  <div id="drop-zone">
+    <div class="message">
+      <h1>PDF Windowed Presenter</h1>
+      <p class="subtitle">Share your slides in a clean, focused window while keeping your notes private.</p>
+      <div class="drop-icon">📄</div>
+      <div class="action-area">
+        <p>Drag & Drop PDF here</p>
+        <div class="divider">or</div>
+        <button id="open-btn">Choose File</button>
+      </div>
+    </div>
+  </div>
+  <div id="pdf-container">
+    <div id="loader" class="hidden">
+      <div class="spinner"></div>
+    </div>
+    <canvas id="the-canvas"></canvas>
+  </div>
+  <div id="controls-hint">
+    Use Arrow Keys to Navigate
+  </div>
+  <script src="renderer.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,21 @@
+{
+    "name": "pdf-windowed-presenter",
+    "productName": "PDF Windowed Presenter",
+    "version": "1.0.0",
+    "description": "A simple PDF presenter for windowed sharing",
+    "main": "main.js",
+    "scripts": {
+        "start": "electron .",
+        "package-mac": "electron-packager . --overwrite --platform=darwin --arch=x64 --icon=assets/icon.icns --prune=true --out=release-builds --extend-info=extend-info.plist"
+    },
+    "keywords": [],
+    "author": "",
+    "license": "ISC",
+    "devDependencies": {
+        "electron": "^28.0.0",
+        "electron-packager": "^17.1.2"
+    },
+    "dependencies": {
+        "pdfjs-dist": "^3.11.174"
+    }
+}

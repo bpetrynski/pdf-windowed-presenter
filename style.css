@@ -1,0 +1,308 @@
+body,
+html {
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  width: 100vw;
+  background-color: #fff;
+  /* White background to match PDF */
+  overflow: hidden;
+  /* Hide scrollbars */
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  color: #333;
+  /* Dark text for light bg */
+}
+
+#title-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 40px;
+  /* Draggable area height */
+  -webkit-app-region: drag;
+  z-index: 9999;
+}
+
+button,
+.message {
+  -webkit-app-region: no-drag;
+  /* Important to allow clicking */
+}
+
+#drop-zone {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10;
+  background: #ffffff;
+  /* White background */
+  transition: opacity 0.3s;
+}
+
+#drop-zone.hidden {
+  opacity: 0;
+  pointer-events: none;
+  /* When hidden, we might want to make it transparent to not block? 
+     Actually opacity 0 handles visibility, point-events handles clicks. 
+     But let's ensure it doesn't flash if we switch. */
+  visibility: hidden;
+}
+
+.message {
+  text-align: center;
+  color: #111;
+  max-width: 480px;
+  padding: 40px;
+  /* Removed border and background for cleaner look */
+}
+
+.message h1 {
+  font-size: 32px;
+  /* Larger, cleaner */
+  margin-bottom: 12px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #000;
+}
+
+.subtitle {
+  font-size: 18px;
+  color: #666;
+  /* Softer text */
+  margin-bottom: 48px;
+  line-height: 1.6;
+  font-weight: 400;
+}
+
+.drop-icon {
+  font-size: 48px;
+  margin-bottom: 24px;
+  opacity: 0.2;
+  /* Very subtle */
+  filter: grayscale(100%);
+}
+
+.action-area {
+  /* Removed background and border */
+  padding: 0;
+  border: none;
+}
+
+#drop-zone:hover .action-area {
+  border-color: #999;
+}
+
+#drop-zone:hover .drop-icon {
+  opacity: 0.5;
+  transform: scale(1.1);
+  transition: all 0.3s ease;
+}
+
+.divider {
+  display: none;
+  /* remove "OR" divider, just show button cleanly */
+}
+
+.action-area p {
+  font-size: 14px;
+  color: #999;
+  margin-bottom: 20px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+#open-btn {
+  background-color: #000;
+  color: #fff;
+  border: none;
+  padding: 14px 28px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  /* Soft shadow */
+  transition: all 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+#open-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+#open-btn:active {
+  transform: translateY(0);
+}
+
+#pdf-container {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  /* Ensure no scrollbars during resize before re-render */
+}
+
+canvas {
+  max-width: 100%;
+  max-height: 100%;
+  /* This ensures it scales visually before re-rendering, reducing flicker */
+  width: auto;
+  height: auto;
+  /* Hide canvas until PDF is loaded */
+  opacity: 0;
+  transition: opacity 0.2s ease-in;
+}
+
+canvas.visible {
+  opacity: 1;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+}
+
+#controls-hint {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: rgba(255, 255, 255, 0.3);
+  font-size: 12px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1s;
+}
+
+body:hover #controls-hint {
+  opacity: 1;
+}
+
+#controls-hint.visible {
+  opacity: 1;
+}
+
+/* Sidebar */
+#sidebar {
+  position: absolute;
+  top: 40px;
+  /* Below title bar */
+  left: 0;
+  width: 200px;
+  height: calc(100% - 40px);
+  background: rgba(20, 20, 20, 0.95);
+  transform: translateX(-100%);
+  /* Fully off-screen */
+  transition: transform 0.3s ease-out;
+  z-index: 100;
+  overflow-y: auto;
+  border-right: 1px solid #333;
+}
+
+#sidebar.visible {
+  transform: translateX(0);
+}
+
+#sidebar-trigger {
+  position: absolute;
+  top: 40px;
+  left: 0;
+  width: 20px;
+  /* Trigger zone width */
+  height: calc(100% - 40px);
+  z-index: 99;
+}
+
+#traffic-light-zone {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 120px;
+  height: 40px;
+  z-index: 10000;
+  /* Above everything */
+  -webkit-app-region: no-drag;
+  /* Allow hover */
+}
+
+/* Show sidebar when trigger or sidebar itself is hovered */
+#sidebar-trigger:hover~#sidebar,
+#sidebar:hover {
+  transform: translateX(0);
+}
+
+#thumbnail-container {
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.thumbnail-wrapper {
+  width: 100%;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: border-color 0.2s;
+  position: relative;
+  opacity: 0.6;
+}
+
+.thumbnail-wrapper:hover {
+  opacity: 1;
+}
+
+.thumbnail-wrapper.active {
+  border-color: #007bff;
+  opacity: 1;
+}
+
+.thumbnail-canvas {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  background: #333;
+}
+
+.page-number {
+  position: absolute;
+  bottom: 5px;
+  right: 5px;
+  background: rgba(0, 0, 0, 0.7);
+  color: white;
+  padding: 2px 5px;
+  font-size: 10px;
+  border-radius: 3px;
+}
+
+/* Loading spinner */
+#loader {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 5;
+}
+
+#loader.hidden {
+  display: none;
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid rgba(0, 0, 0, 0.1);
+  border-top-color: #333;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
