@@ -6,6 +6,8 @@
 
 *Share a clean, focused PDF window in Google Meet, Microsoft Teams, or Zoom — without going fullscreen.*
 
+ ![screenshot](pdf-windowed-presenter.jpeg?raw=true)
+
 </div>
 
 ---
